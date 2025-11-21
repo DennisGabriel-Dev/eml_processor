@@ -2,12 +2,7 @@ class EmailFile < ApplicationRecord
   has_one_attached :file
   has_many :processing_logs, dependent: :destroy
 
-  enum status: {
-    pending: "pending",
-    processing: "processing",
-    completed: "completed",
-    failed: "failed"
-  }
+  enum :status, [ :pending, :processing, :completed, :failed ]
 
   validates :status, presence: true
   validates :from_email, presence: true
