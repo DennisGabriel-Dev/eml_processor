@@ -1,0 +1,82 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Cliente: <%= @customer.name %></h1>
+  <%= link_to "Voltar", customers_path, class: "btn btn-secondary" %>
+</div>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">Informações do Cliente</h5>
+      </div>
+      <div class="card-body">
+        <dl class="row">
+          <dt class="col-sm-3">Nome:</dt>
+          <dd class="col-sm-9"><%= @customer.name %></dd>
+
+          <dt class="col-sm-3">Email:</dt>
+          <dd class="col-sm-9"><%= @customer.email || "-" %></dd>
+
+          <dt class="col-sm-3">Telefone:</dt>
+          <dd class="col-sm-9"><%= @customer.phone || "-" %></dd>
+
+          <dt class="col-sm-3">Código do Produto:</dt>
+          <dd class="col-sm-9"><%= @customer.product_code %></dd>
+
+          <dt class="col-sm-3">Assunto:</dt>
+          <dd class="col-sm-9"><%= @customer.subject || "-" %></dd>
+
+          <dt class="col-sm-3">Criado em:</dt>
+          <dd class="col-sm-9"><%= @customer.created_at.strftime("%d/%m/%Y %H:%M:%S") %></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <div class="card-header">
+        <h5 class="mb-0">Logs de Processamento</h5>
+      </div>
+      <div class="card-body">
+        <% if @customer.processing_logs.any? %>
+          <div class="table-responsive">
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Status</th>
+                  <th>Arquivo</th>
+                  <th>Parser</th>
+                  <th>Data</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% @customer.processing_logs.includes(:email_file).order(created_at: :desc).each do |log| %>
+                  <tr>
+                    <td><%= log.id %></td>
+                    <td>
+                      <span class="badge bg-<%= log.success? ? 'success' : 'danger' %>">
+                        <%= log.success? ? 'Sucesso' : 'Erro' %>
+                      </span>
+                    </td>
+                    <td>
+                      <%= link_to "Arquivo ##{log.email_file.id}", email_file_path(log.email_file) %>
+                    </td>
+                    <td><%= log.parser_used %></td>
+                    <td><%= log.created_at.strftime("%d/%m/%Y %H:%M") %></td>
+                    <td>
+                      <%= link_to "Ver", processing_log_path(log), class: "btn btn-sm btn-outline-primary" %>
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+        <% else %>
+          <p class="text-muted mb-0">Nenhum log de processamento encontrado.</p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
