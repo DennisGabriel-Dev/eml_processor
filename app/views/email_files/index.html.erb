@@ -1,0 +1,46 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Arquivos de Email</h1>
+  <%= link_to "Novo Upload", new_email_file_path, class: "btn btn-primary" %>
+</div>
+
+<% if @email_files.any? %>
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>De</th>
+          <th>Para</th>
+          <th>Assunto</th>
+          <th>Status</th>
+          <th>Data</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @email_files.each do |email_file| %>
+          <tr>
+            <td><%= email_file.id %></td>
+            <td><%= email_file.from_email %></td>
+            <td><%= email_file.to_email %></td>
+            <td><%= truncate(email_file.original_subject, length: 50) %></td>
+            <td>
+              <span class="badge bg-<%= status_badge_color(email_file.status) %>">
+                <%= email_file.status.humanize %>
+              </span>
+            </td>
+            <td><%= email_file.created_at.strftime("%d/%m/%Y %H:%M") %></td>
+            <td>
+              <%= link_to "Ver", email_file, class: "btn btn-sm btn-outline-primary" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <div class="alert alert-info">
+    Nenhum arquivo de email encontrado. <%= link_to "Faça o primeiro upload", new_email_file_path, class: "alert-link" %>.
+  </div>
+<% end %>
+
