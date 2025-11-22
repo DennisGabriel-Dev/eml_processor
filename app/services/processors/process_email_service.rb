@@ -10,9 +10,10 @@ class Processors::ProcessEmailService < ApplicationService
     email_file = EmailFile.find(email_file_id)
     email_file.update!(status: :processing)
 
+    @from_email = nil
     process_email(email_file)
   rescue => e
-    handle_error(email_file, e)
+    handle_error(email_file, @from_email, e)
   end
 
   private
@@ -20,7 +21,7 @@ class Processors::ProcessEmailService < ApplicationService
   def process_email(email_file)
     eml_content = fetch_and_validate_content(email_file)
     email_headers = parse_headers(eml_content)
-    from_email = email_headers[:from_email]
+    @from_email = email_headers[:from_email]
     email_body = extract_body(eml_content)
 
     extracted_data = Processors::EmailProcessor.call(
@@ -29,7 +30,7 @@ class Processors::ProcessEmailService < ApplicationService
     )
 
     customer = create_customer_if_possible(extracted_data)
-    processing_log = create_success_log(email_file, extracted_data, customer, from_email)
+    processing_log = create_success_log(email_file, extracted_data, customer, @from_email)
 
     email_file.update!(status: :completed)
 
@@ -88,7 +89,7 @@ class Processors::ProcessEmailService < ApplicationService
     )
   end
 
-  def handle_error(email_file, error)
+  def handle_error(email_file, from_email, error)
     email_file&.update_column(:status, "failed")
 
     parser_used = find_parser_used(from_email)

@@ -1,0 +1,53 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Logs de Processamento</h1>
+</div>
+
+<% if @processing_logs.any? %>
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Status</th>
+          <th>Arquivo</th>
+          <th>Parser</th>
+          <th>Cliente</th>
+          <th>Data</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @processing_logs.each do |log| %>
+          <tr>
+            <td><%= log.id %></td>
+            <td>
+              <span class="badge bg-<%= log.success? ? 'success' : 'danger' %>">
+                <%= log.success? ? 'Sucesso' : 'Erro' %>
+              </span>
+            </td>
+            <td>
+              <%= link_to "Arquivo ##{log.email_file.id}", email_file_path(log.email_file) %>
+            </td>
+            <td><%= log.parser_used %></td>
+            <td>
+              <% if log.customer %>
+                <%= link_to log.customer.name, customer_path(log.customer) %>
+              <% else %>
+                <span class="text-muted">-</span>
+              <% end %>
+            </td>
+            <td><%= log.created_at.strftime("%d/%m/%Y %H:%M") %></td>
+            <td>
+              <%= link_to "Ver", log, class: "btn btn-sm btn-outline-primary" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <div class="alert alert-info">
+    Nenhum log de processamento encontrado.
+  </div>
+<% end %>
+
