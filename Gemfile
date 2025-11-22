@@ -25,8 +25,11 @@ gem "tzinfo-data", platforms: %i[ windows jruby ]
 
 # Use the database-backed adapters for Rails.cache, Active Job, and Action Cable
 gem "solid_cache"
-gem "solid_queue"
+# gem "solid_queue"
 gem "solid_cable"
+
+# Use Sidekiq for background processing
+gem "sidekiq", "~> 4.1", ">= 4.1.2"
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
@@ -52,6 +55,9 @@ group :development, :test do
 
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
+
+  # RSpec for Rails [https://rspec.info/documentation/8.0/rspec-rails/]
+  gem "rspec-rails", "~> 8.0.0"
 end
 
 group :development do
