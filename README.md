@@ -9,3 +9,8 @@ docker compose build
 ```
 docker compose up
 ```
+
+## Para executar os testes unitários
+```
+make test
+```
