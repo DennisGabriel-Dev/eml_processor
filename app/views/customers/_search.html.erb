@@ -1,0 +1,35 @@
+<div class="card mb-4">
+  <div class="card-header">
+    <h5 class="mb-0">Buscar Clientes</h5>
+  </div>
+  <div class="card-body">
+    <%= search_form_for @q, html: { class: "row g-3" } do |f| %>
+      <div class="col-md-3">
+        <%= f.label :name_cont, "Nome", class: "form-label" %>
+        <%= f.search_field :name_cont, class: "form-control", placeholder: "Digite o nome..." %>
+      </div>
+
+      <div class="col-md-3">
+        <%= f.label :email_cont, "Email", class: "form-label" %>
+        <%= f.search_field :email_cont, class: "form-control", placeholder: "Digite o email..." %>
+      </div>
+
+      <div class="col-md-3">
+        <%= f.label :phone_cont, "Telefone", class: "form-label" %>
+        <%= f.search_field :phone_cont, class: "form-control", placeholder: "Digite o telefone..." %>
+      </div>
+
+      <div class="col-md-3">
+        <%= f.label :product_code_cont, "Código do Produto", class: "form-label" %>
+        <%= f.search_field :product_code_cont, class: "form-control", placeholder: "Digite o código..." %>
+      </div>
+
+      <div class="col-12">
+        <div class="d-flex gap-2">
+          <%= f.submit "Buscar", class: "btn btn-primary" %>
+          <%= link_to "Limpar", customers_path, class: "btn btn-outline-secondary" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>

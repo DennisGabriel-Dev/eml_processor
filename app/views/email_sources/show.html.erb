@@ -1,0 +1,89 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1>Fonte de Email: <%= @email_source.name %></h1>
+  <div>
+    <%= link_to "Editar", edit_email_source_path(@email_source), class: "btn btn-primary" %>
+    <%= link_to "Voltar", email_sources_path, class: "btn btn-secondary" %>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">Informações da Fonte</h5>
+      </div>
+      <div class="card-body">
+        <dl class="row">
+          <dt class="col-sm-3">ID:</dt>
+          <dd class="col-sm-9"><%= @email_source.id %></dd>
+
+          <dt class="col-sm-3">Nome:</dt>
+          <dd class="col-sm-9"><%= @email_source.name %></dd>
+
+          <dt class="col-sm-3">Email:</dt>
+          <dd class="col-sm-9"><%= @email_source.email %></dd>
+
+          <dt class="col-sm-3">Parser:</dt>
+          <dd class="col-sm-9">
+            <code><%= @email_source.parser_class_name %></code>
+          </dd>
+
+          <dt class="col-sm-3">Criado em:</dt>
+          <dd class="col-sm-9"><%= @email_source.created_at.strftime("%d/%m/%Y %H:%M:%S") %></dd>
+
+          <dt class="col-sm-3">Atualizado em:</dt>
+          <dd class="col-sm-9"><%= @email_source.updated_at.strftime("%d/%m/%Y %H:%M:%S") %></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="card mt-4">
+      <div class="card-header">
+        <h5 class="mb-0">Arquivos Processados</h5>
+      </div>
+      <div class="card-body">
+        <% email_files = EmailFile.where(from_email: @email_source.email).order(created_at: :desc).limit(10) %>
+        <% if email_files.any? %>
+          <div class="table-responsive">
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Assunto</th>
+                  <th>Status</th>
+                  <th>Data</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% email_files.each do |email_file| %>
+                  <tr>
+                    <td><%= email_file.id %></td>
+                    <td><%= truncate(email_file.original_subject, length: 50) %></td>
+                    <td>
+                      <span class="badge bg-<%= status_badge_color(email_file.status) %>">
+                        <%= email_file.status.humanize %>
+                      </span>
+                    </td>
+                    <td><%= email_file.created_at.strftime("%d/%m/%Y %H:%M") %></td>
+                    <td>
+                      <%= link_to "Ver", email_file, class: "btn btn-sm btn-outline-primary" %>
+                    </td>
+                  </tr>
+                <% end %>
+              </tbody>
+            </table>
+          </div>
+          <% if EmailFile.where(from_email: @email_source.email).count > 10 %>
+            <p class="text-muted mt-2">
+              Mostrando os 10 mais recentes de <%= EmailFile.where(from_email: @email_source.email).count %> arquivos.
+            </p>
+          <% end %>
+        <% else %>
+          <p class="text-muted mb-0">Nenhum arquivo processado com esta fonte ainda.</p>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -13,4 +13,8 @@ class EmailFile < ApplicationRecord
   validates :from_email, presence: true
   validates :to_email, presence: true
   validates :original_subject, presence: true
+
+  def self.ransackable_attributes(auth_object = nil)
+    [ "created_at", "filename", "from_email", "id", "original_subject", "status", "to_email", "updated_at" ]
+  end
 end

@@ -51,8 +51,12 @@ RSpec.describe ProcessEmailJob, type: :job do
 
     context "when processing is successful" do
       it "processes the email and creates customer" do
-        job = described_class.new
-        job.perform(email_file.id)
+        expect {
+          job = described_class.new
+          job.perform(email_file.id)
+        }.to change(Customer, :count).by(1)
+          .and change(ProcessingLog, :count).by(1)
+
         email_file.reload
         expect(email_file.status).to eq("completed")
 
@@ -82,11 +86,13 @@ RSpec.describe ProcessEmailJob, type: :job do
         end
 
         it "does not create customer but creates processing log" do
-          expect {
-            described_class.new.perform(email_file.id)
-          }.not_to change(Customer, :count)
+          initial_customer_count = Customer.count
+          initial_log_count = ProcessingLog.count
 
-          expect(ProcessingLog.count).to eq(1)
+          described_class.new.perform(email_file.id)
+
+          expect(Customer.count).to eq(initial_customer_count)
+          expect(ProcessingLog.count).to eq(initial_log_count + 1)
 
           processing_log = ProcessingLog.last
           expect(processing_log.success).to be true

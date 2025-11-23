@@ -1,0 +1,30 @@
+<div class="card mb-4">
+  <div class="card-header">
+    <h5 class="mb-0">Buscar Arquivos de Email</h5>
+  </div>
+  <div class="card-body">
+    <%= search_form_for @q, html: { class: "row g-3" } do |f| %>
+      <div class="col-md-3">
+        <%= f.label :from_email_cont, "De", class: "form-label" %>
+        <%= f.search_field :from_email_cont, class: "form-control", placeholder: "Digite o email de origem..." %>
+      </div>
+
+      <div class="col-md-3">
+        <%= f.label :to_email_cont, "Para", class: "form-label" %>
+        <%= f.search_field :to_email_cont, class: "form-control", placeholder: "Digite o email de destino..." %>
+      </div>
+
+      <div class="col-md-3">
+        <%= f.label :status_eq, "Status", class: "form-label" %>
+        <%= f.collection_select :status_eq, EmailFile.statuses.keys, :to_s, :humanize, { include_blank: "Todos" }, class: "form-select" %>
+      </div>
+
+      <div class="col-12">
+        <div class="d-flex gap-2">
+          <%= f.submit "Buscar", class: "btn btn-primary" %>
+          <%= link_to "Limpar", email_files_path, class: "btn btn-outline-secondary" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
