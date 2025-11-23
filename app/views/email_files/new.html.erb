@@ -2,6 +2,10 @@
   <div class="col-md-8 offset-md-2">
     <h1 class="mb-4">Upload de Arquivo .eml</h1>
 
+    <div class="alert alert-info">
+      <strong>Informação:</strong> As informações de origem, destino e assunto serão extraídas automaticamente do arquivo .eml.
+    </div>
+
     <%= form_with model: @email_file, local: true, multipart: true, class: "needs-validation", novalidate: true do |form| %>
       <% if @email_file.errors.any? %>
         <div class="alert alert-danger">
@@ -17,25 +21,7 @@
       <div class="mb-3">
         <%= form.label :file, "Arquivo .eml", class: "form-label" %>
         <%= form.file_field :file, accept: ".eml,message/rfc822", class: "form-control", required: true %>
-        <div class="form-text">Selecione um arquivo .eml para processar</div>
-      </div>
-
-      <div class="mb-3">
-        <%= form.label :from_email, "Email de Origem", class: "form-label" %>
-        <%= form.email_field :from_email, class: "form-control", required: true %>
-        <div class="form-text">Email de origem do arquivo .eml</div>
-      </div>
-
-      <div class="mb-3">
-        <%= form.label :to_email, "Email de Destino", class: "form-label" %>
-        <%= form.email_field :to_email, class: "form-control", required: true %>
-        <div class="form-text">Email de destino do arquivo .eml</div>
-      </div>
-
-      <div class="mb-3">
-        <%= form.label :original_subject, "Assunto", class: "form-label" %>
-        <%= form.text_field :original_subject, class: "form-control", required: true %>
-        <div class="form-text">Assunto do email</div>
+        <div class="form-text">Selecione um arquivo .eml para processar. As informações serão extraídas automaticamente.</div>
       </div>
 
       <div class="d-grid gap-2 d-md-flex justify-content-md-end">
