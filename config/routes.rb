@@ -10,4 +10,5 @@ Rails.application.routes.draw do
   resources :email_files, only: [ :index, :show, :new, :create ]
   resources :customers, only: [ :index, :show ]
   resources :processing_logs, only: [ :index, :show ]
+  resources :email_sources
 end
