@@ -3,6 +3,8 @@
   <%= link_to "Novo Upload", new_email_file_path, class: "btn btn-primary" %>
 </div>
 
+<%= render "search" %>
+
 <% if @email_files.any? %>
   <div class="table-responsive">
     <table class="table table-striped">

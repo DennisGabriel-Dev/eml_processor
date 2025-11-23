@@ -2,6 +2,8 @@
   <h1>Clientes</h1>
 </div>
 
+<%= render "search" %>
+
 <% if @customers.any? %>
   <div class="table-responsive">
     <table class="table table-striped">
@@ -35,7 +37,11 @@
   </div>
 <% else %>
   <div class="alert alert-info">
-    Nenhum cliente encontrado.
+    <% if params[:q].present? && params[:q].values.any?(&:present?) %>
+      Nenhum cliente encontrado com os critérios de busca informados.
+    <% else %>
+      Nenhum cliente encontrado.
+    <% end %>
   </div>
 <% end %>
 
