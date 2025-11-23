@@ -1,0 +1,33 @@
+<div class="row">
+  <div class="col-md-10 offset-md-1">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 class="mb-0">Upload em Lote de Arquivos .eml</h1>
+      <%= link_to "Upload Único", new_email_file_path, class: "btn btn-outline-secondary" %>
+    </div>
+
+    <div class="alert alert-info">
+      <strong>Informação:</strong> Você pode selecionar múltiplos arquivos .eml de uma vez. As informações de origem, destino e assunto serão extraídas automaticamente de cada arquivo.
+    </div>
+
+    <%= form_with url: batch_create_email_files_path, local: true, multipart: true, class: "needs-validation", novalidate: true do |form| %>
+      <% if flash[:alert] %>
+        <div class="alert alert-danger">
+          <h5>Erros encontrados:</h5>
+          <p class="mb-0"><%= flash[:alert] %></p>
+        </div>
+      <% end %>
+
+      <div class="mb-3">
+        <%= form.label :email_files, "Arquivos .eml", class: "form-label" %>
+        <%= form.file_field :email_files, accept: ".eml,message/rfc822", class: "form-control", required: true, multiple: true %>
+        <div class="form-text">Selecione um ou mais arquivos .eml para processar. As informações serão extraídas automaticamente de cada arquivo.</div>
+      </div>
+
+      <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+        <%= link_to "Cancelar", email_files_path, class: "btn btn-secondary" %>
+        <%= form.submit "Enviar e Processar Todos", class: "btn btn-primary" %>
+      </div>
+    <% end %>
+  </div>
+</div>
+

@@ -7,7 +7,12 @@ Rails.application.routes.draw do
 
   root "email_files#index"
 
-  resources :email_files, only: [ :index, :show, :new, :create ]
+  resources :email_files, only: [ :index, :show, :new, :create ] do
+    collection do
+      get :batch_new
+      post :batch_create
+    end
+  end
   resources :customers, only: [ :index, :show ]
   resources :processing_logs, only: [ :index, :show ]
   resources :email_sources
