@@ -1,0 +1,39 @@
+<%= form_with model: @email_source, local: true, class: "needs-validation", novalidate: true do |form| %>
+  <% if @email_source.errors.any? %>
+    <div class="alert alert-danger">
+      <h5>Erros encontrados:</h5>
+      <ul class="mb-0">
+        <% @email_source.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :name, "Nome", class: "form-label" %>
+    <%= form.text_field :name, class: "form-control", required: true, placeholder: "Ex: Fornecedor A" %>
+    <div class="form-text">Nome descritivo da fonte de email</div>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :email, "Email", class: "form-label" %>
+    <%= form.email_field :email, class: "form-control", required: true, placeholder: "loja@fornecedorA.com" %>
+    <div class="form-text">Email de origem que será usado para identificar qual parser usar</div>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :parser_class_name, "Parser", class: "form-label" %>
+    <%= form.select :parser_class_name, 
+        options_for_select(available_parser_classes, @email_source.parser_class_name),
+        { prompt: "Selecione um parser..." },
+        { class: "form-select", required: true } %>
+    <div class="form-text">Classe do parser que será usada para processar emails desta fonte</div>
+  </div>
+
+  <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+    <%= link_to "Cancelar", email_sources_path, class: "btn btn-secondary" %>
+    <%= form.submit (@email_source.new_record? ? "Criar" : "Atualizar"), class: "btn btn-primary" %>
+  </div>
+<% end %>
+
