@@ -5,7 +5,10 @@ COMPOSE = docker compose
 APP_CONTAINER = rails_app
 WEB_SERVICE = web
 
-.PHONY: help build up down restart logs console test seed setup clean lint rails db db:create db:migrate db:rollback db:reset db:seed db:console
+.PHONY: help build up down restart logs console test seed setup clean lint rails
+.PHONY: db db-create db-migrate db-rollback db-reset db-seed db-console
+.PHONY: test-watch bundle lint-fix clean-all logs-sidekiq logs-all
+.PHONY: ps status info sidekiq shell shell-db shell-redis dev stop
 
 # Comando padrão: mostra ajuda
 .DEFAULT_GOAL := help
@@ -52,26 +55,26 @@ setup: ## Configura o projeto (cria banco, executa migrations e seeds)
 db: ## Acessa console do PostgreSQL
 	$(COMPOSE) exec db psql -U postgres -d postgres
 
-db:create: ## Cria o banco de dados
+db-create: ## Cria o banco de dados
 	$(COMPOSE) exec $(WEB_SERVICE) bin/rails db:create
 
-db:migrate: ## Executa migrations pendentes
+db-migrate: ## Executa migrations pendentes
 	$(COMPOSE) exec $(WEB_SERVICE) bin/rails db:migrate
 
-db:rollback: ## Reverte a última migration
+db-rollback: ## Reverte a última migration
 	$(COMPOSE) exec $(WEB_SERVICE) bin/rails db:rollback
 
-db:reset: ## Reseta o banco de dados (CUIDADO: apaga todos os dados)
+db-reset: ## Reseta o banco de dados (CUIDADO: apaga todos os dados)
 	@echo "⚠️  ATENÇÃO: Isso vai apagar todos os dados!"
 	@read -p "Tem certeza? (s/N): " confirm && [ "$$confirm" = "s" ] || exit 1
 	$(COMPOSE) exec $(WEB_SERVICE) bin/rails db:reset
 
-db:seed: ## Executa seeds
+db-seed: ## Executa seeds
 	@echo "🌱 Executando seeds..."
 	$(COMPOSE) exec $(WEB_SERVICE) bin/rails db:seed
 	@echo "✅ Seeds executados!"
 
-db:console: ## Acessa console Rails (irb)
+db-console: ## Acessa console Rails (irb)
 	$(COMPOSE) exec $(WEB_SERVICE) bin/rails console
 
 # Testes
@@ -79,7 +82,7 @@ test: ## Executa todos os testes
 	@echo "🧪 Executando testes..."
 	$(COMPOSE) exec $(WEB_SERVICE) bundle exec rspec
 
-test:watch: ## Executa testes em modo watch (requer guard ou similar)
+test-watch: ## Executa testes em modo watch (requer guard ou similar)
 	$(COMPOSE) exec $(WEB_SERVICE) bundle exec guard
 
 # Desenvolvimento
@@ -102,7 +105,7 @@ lint: ## Executa Rubocop
 	@echo "🔍 Executando Rubocop..."
 	$(COMPOSE) exec $(WEB_SERVICE) bundle exec rubocop
 
-lint:fix: ## Executa Rubocop com auto-correção
+lint-fix: ## Executa Rubocop com auto-correção
 	@echo "🔧 Corrigindo problemas do Rubocop..."
 	$(COMPOSE) exec $(WEB_SERVICE) bundle exec rubocop -a
 
@@ -112,7 +115,7 @@ clean: ## Limpa cache e arquivos temporários
 	$(COMPOSE) exec $(WEB_SERVICE) bin/rails tmp:clear
 	@echo "✅ Cache limpo!"
 
-clean:all: ## Limpa tudo (cache, logs, tmp)
+clean-all: ## Limpa tudo (cache, logs, tmp)
 	@echo "🧹 Limpando tudo..."
 	$(COMPOSE) exec $(WEB_SERVICE) bin/rails tmp:clear log:clear
 	@echo "✅ Limpeza completa!"
@@ -138,10 +141,10 @@ sidekiq: ## Acessa interface web do Sidekiq (abre no navegador)
 shell: ## Abre shell dentro do container web
 	$(COMPOSE) exec $(WEB_SERVICE) /bin/bash
 
-shell:db: ## Abre shell dentro do container do banco
+shell-db: ## Abre shell dentro do container do banco
 	$(COMPOSE) exec db /bin/bash
 
-shell:redis: ## Abre shell dentro do container Redis
+shell-redis: ## Abre shell dentro do container Redis
 	$(COMPOSE) exec redis /bin/bash
 
 # Desenvolvimento rápido
