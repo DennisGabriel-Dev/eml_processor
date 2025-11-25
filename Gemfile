@@ -30,6 +30,7 @@ gem "solid_cable"
 
 # Use Sidekiq for background processing
 gem "sidekiq", "~> 4.1", ">= 4.1.2"
+gem 'sidekiq-cron'
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
