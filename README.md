@@ -99,7 +99,6 @@ docker compose exec web bin/rails db:seed
 Após iniciar os containers, acesse:
 
 - **Aplicação web**: http://localhost:3000
-- **Sidekiq Web UI**: http://localhost:3000/sidekiq (se configurado)
 
 ### Upload de arquivos .eml
 
