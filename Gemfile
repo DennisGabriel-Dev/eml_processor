@@ -29,7 +29,7 @@ gem "solid_cache"
 gem "solid_cable"
 
 # Use Sidekiq for background processing
-gem "sidekiq", "~> 4.1", ">= 4.1.2"
+gem "sidekiq", "~> 8.0"
 gem 'sidekiq-cron'
 
 # Reduces boot times through caching; required in config/boot.rb
